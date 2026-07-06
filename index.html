@@ -2,10 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Feedback Record — Complaint Dashboard</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<title>Feedback Record â€” Complaint Dashboard</title>
+<script 
+
+src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/pa
+
+paparse.min.js"></script>
+<script 
+
+src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.
+
+umd.min.js"></script>
+<script 
+
+src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/
+
+html2canvas.min.js"></script>
 <style>
   :root{
     --bg:#EEF2F0;
@@ -16,9 +28,15 @@
     --amber:#D9A441;
     --red:#B3382C;
     --line:#DCE3DE;
-    --font-display:'Segoe UI Semibold','Helvetica Neue',Arial,sans-serif;
-    --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
-    --font-mono:'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',monospace;
+    --font-display:'Segoe UI Semibold','Helvetica 
+
+Neue',Arial,sans-serif;
+    --font-body:-apple-system,BlinkMacSystemFont,'Segoe 
+
+UI',Arial,sans-serif;
+    --font-mono:'SF Mono',SFMono-Regular,Consolas,'Liberation 
+
+Mono',monospace;
   }
   *{box-sizing:border-box;}
   body{
@@ -30,7 +48,9 @@
   }
   .wrap{max-width:1100px;margin:0 auto;}
   header{
-    display:flex;justify-content:space-between;align-items:flex-end;
+    display:flex;justify-content:space-between;align-
+
+items:flex-end;
     flex-wrap:wrap;gap:16px;
     border-bottom:2px solid var(--ink);
     padding-bottom:16px;margin-bottom:20px;
@@ -61,7 +81,11 @@
     display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;
   }
   .field{display:flex;flex-direction:column;gap:5px;}
-  .field label{font-size:11px;font-family:var(--font-mono);color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.5px;}
+  .field label{font-size:11px;font-family:var(--font-
+
+mono);color:var(--ink-soft);text-transform:uppercase;letter-
+
+spacing:0.5px;}
   .field input, .field select{
     border:1px solid var(--line);
     border-radius:6px;
@@ -82,7 +106,9 @@
   }
   .btn:active{transform:scale(0.97);}
   .btn-primary{background:var(--teal);color:#fff;}
-  .btn-secondary{background:#fff;border:1px solid var(--line);color:var(--ink);}
+  .btn-secondary{background:#fff;border:1px solid var(--
+
+line);color:var(--ink);}
   .btn-upload{background:var(--amber);color:#1c1506;}
   #csvInput{display:none;}
   .file-note{font-size:11px;color:var(--ink-soft);}
@@ -101,8 +127,14 @@
     border-radius:10px;
     padding:16px;
   }
-  .card .label{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-soft);}
-  .card .value{font-family:var(--font-display);font-weight:800;font-size:28px;margin-top:6px;}
+  .card .label{font-family:var(--font-mono);font-
+
+size:11px;text-transform:uppercase;letter-
+
+spacing:.5px;color:var(--ink-soft);}
+  .card .value{font-family:var(--font-display);font-
+
+weight:800;font-size:28px;margin-top:6px;}
   .card.alert{background:#fbeceb;border-color:var(--red);}
   .card.alert .value{color:var(--red);}
   .card.alert .label{color:var(--red);}
@@ -117,45 +149,85 @@
   }
   .section-title::before{
     content:'';
-    width:6px;height:16px;background:var(--teal);border-radius:2px;display:inline-block;
+    width:6px;height:16px;background:var(--teal);border-
+
+radius:2px;display:inline-block;
   }
 
-  .rank-panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;}
-  .rank-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+  .rank-panel{background:var(--surface);border:1px solid var
+
+(--line);border-radius:10px;padding:18px;}
+  .rank-row{display:flex;align-items:center;gap:12px;margin-
+
+bottom:12px;}
   .rank-row:last-child{margin-bottom:0;}
-  .rank-num{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);width:20px;}
-  .rank-name{font-weight:600;font-size:13px;width:110px;flex-shrink:0;}
-  .rank-bar-track{flex:1;background:var(--bg);border-radius:5px;height:22px;position:relative;overflow:hidden;}
-  .rank-bar-fill{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;transition:width .4s ease;}
-  .rank-bar-fill span{font-family:var(--font-mono);font-size:11px;color:#fff;font-weight:700;}
+  .rank-num{font-family:var(--font-mono);font-
+
+size:12px;color:var(--ink-soft);width:20px;}
+  .rank-name{font-weight:600;font-size:13px;width:110px;flex-
+
+shrink:0;}
+  .rank-bar-track{flex:1;background:var(--bg);border-
+
+radius:5px;height:22px;position:relative;overflow:hidden;}
+  .rank-bar-fill{height:100%;border-
+
+radius:5px;display:flex;align-items:center;justify-
+
+content:flex-end;padding-right:8px;transition:width .4s ease;}
+  .rank-bar-fill span{font-family:var(--font-mono);font-
+
+size:11px;color:#fff;font-weight:700;}
   .badge-top{
-    font-family:var(--font-mono);font-size:10px;font-weight:700;
-    background:var(--red);color:#fff;padding:2px 7px;border-radius:20px;letter-spacing:.4px;
+    font-family:var(--font-mono);font-size:10px;font-
+
+weight:700;
+    background:var(--red);color:#fff;padding:2px 7px;border-
+
+radius:20px;letter-spacing:.4px;
     margin-left:8px;
   }
 
-  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  table{width:100%;border-collapse:collapse;background:var(--
+
+surface);border:1px solid var(--line);border-
+
+radius:10px;overflow:hidden;}
   thead th{
     background:var(--ink);color:#fff;
-    font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.5px;
+    font-family:var(--font-mono);font-size:11px;text-
+
+transform:uppercase;letter-spacing:.5px;
     text-align:left;padding:10px 12px;
   }
-  tbody td{padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top;}
+  tbody td{padding:9px 12px;border-bottom:1px solid var(--
+
+line);font-size:13px;vertical-align:top;}
   tbody tr:last-child td{border-bottom:none;}
   tbody tr:nth-child(even){background:#F6F8F7;}
   td.qty{font-family:var(--font-mono);text-align:center;}
   td.branch-cell{font-weight:600;}
-  .empty-row td{text-align:center;color:var(--ink-soft);padding:24px;font-style:italic;}
+  .empty-row td{text-align:center;color:var(--ink-
 
-  .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;}
+soft);padding:24px;font-style:italic;}
+
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-
+
+fill,minmax(160px,1fr));gap:10px;}
   .cat-chip{
-    background:var(--surface);border:1px solid var(--line);border-radius:8px;
+    background:var(--surface);border:1px solid var(--
+
+line);border-radius:8px;
     padding:10px 12px;
   }
   .cat-chip .cname{font-size:12px;font-weight:600;}
-  .cat-chip .ccount{font-family:var(--font-mono);color:var(--teal);font-size:18px;font-weight:700;}
+  .cat-chip .ccount{font-family:var(--font-mono);color:var(--
 
-  footer{margin-top:20px;font-size:11px;color:var(--ink-soft);text-align:center;}
+teal);font-size:18px;font-weight:700;}
+
+  footer{margin-top:20px;font-size:11px;color:var(--ink-
+
+soft);text-align:center;}
 
   @media(max-width:720px){
     .summary-grid{grid-template-columns:repeat(2,1fr);}
@@ -167,17 +239,31 @@
 
   <header>
     <div>
-      <p class="eyebrow">Record Sheet — Feedback Record</p>
+      <p class="eyebrow">Record Sheet â€” Feedback Record</p>
       <h1>Complaint Dashboard</h1>
-      <p class="subtitle">Branch-wise complaint tracking, updated from Feedback Record sheet</p>
+      <p class="subtitle">Branch-wise complaint tracking, 
+
+updated from Feedback Record sheet</p>
     </div>
-    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+    <div style="display:flex;flex-direction:column;align-
+
+items:flex-end;gap:6px;">
       <div style="display:flex;gap:10px;">
-        <button class="btn btn-primary" id="syncBtn" onclick="syncFromGoogleSheet()">? Sync Google Sheet</button>
-        <button class="btn btn-upload" onclick="document.getElementById('csvInput').click()">Upload Updated CSV</button>
-        <input type="file" id="csvInput" accept=".csv" onchange="handleCSVUpload(event)">
+        <button class="btn btn-primary" id="syncBtn" 
+
+onclick="syncFromGoogleSheet()">âŸ³ Sync Google Sheet</button>
+        <button class="btn btn-upload" 
+
+onclick="document.getElementById('csvInput').click()">Upload 
+
+Updated CSV</button>
+        <input type="file" id="csvInput" accept=".csv" 
+
+onchange="handleCSVUpload(event)">
       </div>
-      <div class="file-note" id="syncStatus">Live sync: not yet connected</div>
+      <div class="file-note" id="syncStatus">Live sync: not 
+
+yet connected</div>
     </div>
   </header>
 
@@ -192,19 +278,33 @@
     </div>
     <div class="field">
       <label>Branch</label>
-      <select id="branchFilter"><option value="ALL">All Branches</option></select>
+      <select id="branchFilter"><option value="ALL">All 
+
+Branches</option></select>
     </div>
-    <button class="btn btn-secondary" onclick="applyFilters()">Apply Filter</button>
-    <button class="btn btn-secondary" onclick="resetFilters()">Reset</button>
-    <button class="btn btn-primary" onclick="exportPDF()">? Download PDF Report</button>
-    <span class="file-note">Data auto-syncs from your "Feedback Record" Google Sheet every few minutes. Manual CSV upload is a fallback if you are offline.</span>
+    <button class="btn btn-secondary" onclick="applyFilters
+
+()">Apply Filter</button>
+    <button class="btn btn-secondary" onclick="resetFilters
+
+()">Reset</button>
+    <button class="btn btn-primary" onclick="exportPDF()">â¬‡ 
+
+Download PDF Report</button>
+    <span class="file-note">Only rows with STATUS = "Yes" in 
+
+the sheet appear here. Data auto-syncs every few 
+
+minutes.</span>
   </div>
 
   <div id="report">
     <div class="summary-grid" id="summaryGrid"></div>
 
     <section>
-      <p class="section-title">Branch Ranking — Most Complaints</p>
+      <p class="section-title">Branch Ranking â€” Most 
+
+Complaints</p>
       <div class="rank-panel" id="rankPanel"></div>
     </section>
 
@@ -217,18 +317,28 @@
       <p class="section-title">Complaint Log (Date-wise)</p>
       <table id="logTable">
         <thead>
-          <tr><th>Date</th><th>Branch</th><th>Category</th><th>Product</th><th>Qty</th><th>Reasons</th></tr>
+          
+
+<tr><th>Date</th><th>Branch</th><th>Category</th><th>Product</
+
+th><th>Qty</th><th>Reasons</th></tr>
         </thead>
         <tbody id="logBody"></tbody>
       </table>
     </section>
   </div>
 
-  <footer>Feedback Record Dashboard — Generated automatically — data reflects live-synced sheet data</footer>
+  <footer>Feedback Record Dashboard â€” Generated automatically 
+
+â€” data reflects live-synced sheet data</footer>
 </div>
 
 <script>
-const MONTHS = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const MONTHS = 
+
+{Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,N
+
+ov:10,Dec:11};
 
 function parseSheetDate(str){
   // format DD-Mon-YYYY
@@ -237,7 +347,9 @@ function parseSheetDate(str){
   const day = parseInt(parts[0],10);
   const mon = MONTHS[parts[1]];
   const year = parseInt(parts[2],10);
-  if(mon === undefined || isNaN(day) || isNaN(year)) return null;
+  if(mon === undefined || isNaN(day) || isNaN(year)) return 
+
+null;
   return new Date(year, mon, day);
 }
 
@@ -248,41 +360,99 @@ function toISO(d){
   return `${y}-${m}-${day}`;
 }
 
-// Embedded snapshot from Feedback Record sheet (columns: DATE, BRANCH, CATEGORY, PRODUCT, QTY, REASONS)
+// Embedded snapshot from Feedback Record sheet (columns: 
+
+DATE, BRANCH, CATEGORY, PRODUCT, QTY, REASONS)
 const RAW_ROWS = [
-["05-Jul-2026","Branch -4","FRESHO","piaz",2,"Price Expensive hai; Fresh nahi hai"],
-["05-Jul-2026","Branch -4","FRESHO","fruits",2,"Price Expensive hai; Short hota hai"],
-["05-Jul-2026","Branch -4","FRESHO","jamun",1,"Price Expensive hai"],
-["05-Jul-2026","Branch -4","FRESHO","khobani",1,"Price Expensive hai"],
-["05-Jul-2026","Branch -4","FRESHO","Alo Bukhara",1,"Price Expensive hai"],
-["05-Jul-2026","Branch -4","FRESHO","vegetables",3,"Prices expensive hai; Quility achi nahi hai; Price expensive hai"],
-["05-Jul-2026","Branch -4","FRESHO","tomatoes",2,"Price Diff Rs15; unavailable"],
-["05-Jul-2026","Branch -4","FRESHO","Lehsan Desi",1,"price Tags issue"],
-["05-Jul-2026","Branch -4","FRESHO","vegetables prices",1,"Expensive hai"],
-["05-Jul-2026","Branch -4","MAINTENANCE","Ac",1,"Not working"],
-["05-Jul-2026","Branch -4","STAFF","Audit Dept",1,"late aata hai"],
-["05-Jul-2026","Branch -4","STAFF","staff",1,"Cooperative nahi hai"],
-["05-Jul-2026","Branch -4","BILLING SIDE","Counter side",1,"Counter system issues"],
-["05-Jul-2026","Branch -4","GROCERY","MaxB Rice Basmati",1,"Khrab hai"],
+["05-Jul-2026","Branch -4","FRESHO","piaz",2,"Price Expensive 
+
+hai; Fresh nahi hai"],
+["05-Jul-2026","Branch -4","FRESHO","fruits",2,"Price 
+
+Expensive hai; Short hota hai"],
+["05-Jul-2026","Branch -4","FRESHO","jamun",1,"Price Expensive 
+
+hai"],
+["05-Jul-2026","Branch -4","FRESHO","khobani",1,"Price 
+
+Expensive hai"],
+["05-Jul-2026","Branch -4","FRESHO","Alo Bukhara",1,"Price 
+
+Expensive hai"],
+["05-Jul-2026","Branch -4","FRESHO","vegetables",3,"Prices 
+
+expensive hai; Quility achi nahi hai; Price expensive hai"],
+["05-Jul-2026","Branch -4","FRESHO","tomatoes",2,"Price Diff 
+
+Rs15; unavailable"],
+["05-Jul-2026","Branch -4","FRESHO","Lehsan Desi",1,"price 
+
+Tags issue"],
+["05-Jul-2026","Branch -4","FRESHO","vegetables 
+
+prices",1,"Expensive hai"],
+["05-Jul-2026","Branch -4","MAINTENANCE","Ac",1,"Not 
+
+working"],
+["05-Jul-2026","Branch -4","STAFF","Audit Dept",1,"late aata 
+
+hai"],
+["05-Jul-2026","Branch -4","STAFF","staff",1,"Cooperative nahi 
+
+hai"],
+["05-Jul-2026","Branch -4","BILLING SIDE","Counter 
+
+side",1,"Counter system issues"],
+["05-Jul-2026","Branch -4","GROCERY","MaxB Rice 
+
+Basmati",1,"Khrab hai"],
 ["05-Jul-2026","Branch -4","GROCERY","cheeni",1,"Khrab hai"],
-["05-Jul-2026","Branch -4","GROCERY","MaxB Daa",1,"Khrab hai"],
+["05-Jul-2026","Branch -4","GROCERY","MaxB Daa",1,"Khrab 
+
+hai"],
 ["05-Jul-2026","Branch -4","GROCERY","Behsan",1,"Kharab hai"],
-["05-Jul-2026","Branch -4","OTHERS","Hand wash",1,"Price Tag issue"],
-["05-Jul-2026","Branch -4","OTHERS","Soap Palmolive",1,"Price Tags issue"],
-["05-Jul-2026","Branch -4","OTHERS","Price issue",1,"Price Tags updated nahi hoty"],
-["05-Jul-2026","Branch -4","OTHERS","prices",3,"Expensive hai; Expensive hai; Expensive hai"],
-["05-Jul-2026","Branch -4","OTHERS","chai ke Patti",1,"Price expensive"],
-["05-Jul-2026","Branch -4","OTHERS","cheeni",1,"piece diff Rs4"],
-["05-Jul-2026","Branch -4","OTHERS","papular",1,"Atta price Expensive hai"],
-["05-Jul-2026","Branch -4","OTHERS","Verity",1,"Increase Karen"],
-["05-Jul-2026","Branch -4","OTHERS","Price Tags",2,"Issue; Issue hai"],
-["05-Jul-2026","Branch -4","OTHERS","Bike parking",1,"Maintain Karen"],
+["05-Jul-2026","Branch -4","OTHERS","Hand wash",1,"Price Tag 
+
+issue"],
+["05-Jul-2026","Branch -4","OTHERS","Soap Palmolive",1,"Price 
+
+Tags issue"],
+["05-Jul-2026","Branch -4","OTHERS","Price issue",1,"Price 
+
+Tags updated nahi hoty"],
+["05-Jul-2026","Branch -4","OTHERS","prices",3,"Expensive hai; 
+
+Expensive hai; Expensive hai"],
+["05-Jul-2026","Branch -4","OTHERS","chai ke Patti",1,"Price 
+
+expensive"],
+["05-Jul-2026","Branch -4","OTHERS","cheeni",1,"piece diff 
+
+Rs4"],
+["05-Jul-2026","Branch -4","OTHERS","papular",1,"Atta price 
+
+Expensive hai"],
+["05-Jul-2026","Branch -4","OTHERS","Verity",1,"Increase 
+
+Karen"],
+["05-Jul-2026","Branch -4","OTHERS","Price Tags",2,"Issue; 
+
+Issue hai"],
+["05-Jul-2026","Branch -4","OTHERS","Bike parking",1,"Maintain 
+
+Karen"],
 ["05-Jul-2026","Branch -4","OTHERS","items",1,"Short hai"],
-["05-Jul-2026","Branch -4","OTHERS","I wash Washing powder",1,"unavailable"],
+["05-Jul-2026","Branch -4","OTHERS","I wash Washing 
+
+powder",1,"unavailable"],
 ["05-Jul-2026","Branch -4","OTHERS","Milo juice",1,"Expired"],
 ["05-Jul-2026","Branch -4","OTHERS","Ataa",1,"Expensive hai"],
-["05-Jul-2026","Branch -4","OTHERS","Food",1,"Price expensive"],
-["05-Jul-2026","Branch -4","OTHERS","Nimco",2,"Price very expensive; Price expensive"],
+["05-Jul-2026","Branch -4","OTHERS","Food",1,"Price 
+
+expensive"],
+["05-Jul-2026","Branch -4","OTHERS","Nimco",2,"Price very 
+
+expensive; Price expensive"],
 ["05-Jul-2026","Branch -4","OTHERS","Price",1,"Expensive hai"]
 ];
 
@@ -290,14 +460,30 @@ let DATA = [];
 let FILTERED = [];
 
 // ===== LIVE GOOGLE SHEET SYNC =====
-// Sheet: "Feedback Record" — spreadsheet ID pulled from your Google Sheets link
-// Published-to-web ID (File > Share > Publish to web in Google Sheets).
-// This is more reliable for cross-origin fetch() than the plain share link.
-const PUBLISHED_ID = '2PACX-1vTXpXpsqg3tgHYkW5TOI9t8T7eSKt1IXUDclKlf2irk40Rj3zYy_H9YGLB_5tIHaEY2aMx4iOhaibQj';
-const AUTO_SYNC_MINUTES = 5; // set to 0 to disable auto-refresh
+// Sheet: "Feedback Record" â€” spreadsheet ID pulled from your 
+
+Google Sheets link
+// Published-to-web ID (File > Share > Publish to web in 
+
+Google Sheets).
+// This is more reliable for cross-origin fetch() than the 
+
+plain share link.
+const PUBLISHED_ID = '2PACX-
+
+1vTXpXpsqg3tgHYkW5TOI9t8T7eSKt1IXUDclKlf2irk40Rj3zYy_H9YGLB_5t
+
+IHaEY2aMx4iOhaibQj';
+const AUTO_SYNC_MINUTES = 5; // set to 0 to disable auto-
+
+refresh
 
 function sheetCsvUrl(){
-  return `https://docs.google.com/spreadsheets/d/e/${PUBLISHED_ID}/pub?output=csv&_=${Date.now()}`;
+  return `https://docs.google.com/spreadsheets/d/e/
+
+${PUBLISHED_ID}/pub?gid=0&single=true&output=csv&_=${Date.now
+
+()}`;
 }
 
 function setSyncStatus(msg, isError){
@@ -307,27 +493,46 @@ function setSyncStatus(msg, isError){
   el.style.color = isError ? 'var(--red)' : 'var(--ink-soft)';
 }
 
+function isApproved(r){
+  const status = String(r.STATUS || r.Status || r.status || 
+
+'').trim().toLowerCase();
+  return status === 'yes';
+}
+
 async function syncFromGoogleSheet(){
   const btn = document.getElementById('syncBtn');
-  if(btn){ btn.disabled = true; btn.textContent = '? Syncing…'; }
-  setSyncStatus('Syncing with Google Sheet…');
+  if(btn){ btn.disabled = true; btn.textContent = 'âŸ³ 
+
+Syncingâ€¦'; }
+  setSyncStatus('Syncing with Google Sheetâ€¦');
   try{
-    const res = await fetch(sheetCsvUrl(), { cache: 'no-store' });
+    const res = await fetch(sheetCsvUrl(), { cache: 'no-store' 
+
+});
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const csvText = await res.text();
-    if(!csvText || csvText.trim().length === 0) throw new Error('Empty response');
+    if(!csvText || csvText.trim().length === 0) throw new 
 
-    const parsed = Papa.parse(csvText, { header:true, skipEmptyLines:true });
-    const rows = parsed.data.map(r=>[
-      r.DATE || r.Date || r.date,
-      r.BRANCH || r.Branch || r.branch,
-      r.CATEGORY || r.Category || r.category,
-      r.PRODUCT || r.Product || r.product,
-      r.QTY || r.Qty || r.qty,
-      r.REASONS || r.Reasons || r.reasons
-    ]);
+Error('Empty response');
+
+    const parsed = Papa.parse(csvText, { header:true, 
+
+skipEmptyLines:true });
+    const rows = parsed.data
+      .filter(isApproved)
+      .map(r=>[
+        r.DATE || r.Date || r.date,
+        r.BRANCH || r.Branch || r.branch,
+        r.CATEGORY || r.Category || r.category,
+        r.PRODUCT || r.Product || r.product,
+        r.QTY || r.Qty || r.qty,
+        r.REASONS || r.Reasons || r.reasons
+      ]);
     const built = buildDataFromRows(rows);
-    if(built.length === 0) throw new Error('No valid rows found in sheet');
+    if(built.length === 0) throw new Error('No approved 
+
+(STATUS=Yes) rows found in sheet');
 
     DATA = built;
     populateBranchFilter();
@@ -335,25 +540,39 @@ async function syncFromGoogleSheet(){
     applyFilters();
 
     const now = new Date();
-    setSyncStatus(`Last synced: ${now.toLocaleDateString()} ${now.toLocaleTimeString()} (${DATA.length} rows)`);
+    setSyncStatus(`Last synced: ${now.toLocaleDateString()} 
+
+${now.toLocaleTimeString()} (${DATA.length} rows)`);
   }catch(err){
     console.error('Sheet sync failed:', err);
-    setSyncStatus('Sync failed — check sheet sharing (Anyone with link: Viewer) and internet connection. Using last loaded data.', true);
+    setSyncStatus('Sync failed â€” check sheet sharing (Anyone 
+
+with link: Viewer) and internet connection. Using last loaded 
+
+data.', true);
   }finally{
-    if(btn){ btn.disabled = false; btn.textContent = '? Sync Google Sheet'; }
+    if(btn){ btn.disabled = false; btn.textContent = 'âŸ³ Sync 
+
+Google Sheet'; }
   }
 }
 
 if(AUTO_SYNC_MINUTES > 0){
-  setInterval(syncFromGoogleSheet, AUTO_SYNC_MINUTES * 60 * 1000);
+  setInterval(syncFromGoogleSheet, AUTO_SYNC_MINUTES * 60 * 
+
+1000);
 }
 
 function buildDataFromRows(rows){
   const out = [];
   rows.forEach(r=>{
-    const [dateStr, branch, category, product, qty, reasons] = r;
+    const [dateStr, branch, category, product, qty, reasons] = 
+
+r;
     if(!dateStr || !branch) return;
-    const d = parseSheetDate(String(dateStr)) || new Date(dateStr);
+    const d = parseSheetDate(String(dateStr)) || new Date
+
+(dateStr);
     if(!d || isNaN(d.getTime())) return;
     out.push({
       date: d,
@@ -372,27 +591,43 @@ function buildDataFromRows(rows){
 function populateBranchFilter(){
   const sel = document.getElementById('branchFilter');
   const branches = [...new Set(DATA.map(d=>d.branch))].sort();
-  sel.innerHTML = '<option value="ALL">All Branches</option>' + branches.map(b=>`<option value="${b}">${b}</option>`).join('');
+  sel.innerHTML = '<option value="ALL">All Branches</option>' 
+
++ branches.map(b=>`<option value="${b}">${b}</option>`).join
+
+('');
 }
 
 function setDateBoundsFromData(){
   if(DATA.length===0) return;
   const dates = DATA.map(d=>d.dateISO).sort();
   document.getElementById('startDate').value = dates[0];
-  document.getElementById('endDate').value = dates[dates.length-1];
+  document.getElementById('endDate').value = dates
+
+[dates.length-1];
   document.getElementById('startDate').min = dates[0];
-  document.getElementById('startDate').max = dates[dates.length-1];
+  document.getElementById('startDate').max = dates
+
+[dates.length-1];
   document.getElementById('endDate').min = dates[0];
-  document.getElementById('endDate').max = dates[dates.length-1];
+  document.getElementById('endDate').max = dates
+
+[dates.length-1];
 }
 
 function applyFilters(){
   const start = document.getElementById('startDate').value;
   const end = document.getElementById('endDate').value;
-  const branch = document.getElementById('branchFilter').value;
+  const branch = document.getElementById
+
+('branchFilter').value;
   FILTERED = DATA.filter(d=>{
-    const okDate = (!start || d.dateISO >= start) && (!end || d.dateISO <= end);
-    const okBranch = (branch === 'ALL') || (d.branch === branch);
+    const okDate = (!start || d.dateISO >= start) && (!end || 
+
+d.dateISO <= end);
+    const okBranch = (branch === 'ALL') || (d.branch === 
+
+branch);
     return okDate && okBranch;
   });
   renderAll();
@@ -414,10 +649,14 @@ function renderAll(){
 function renderSummary(){
   const total = FILTERED.reduce((s,d)=>s+1,0);
   const branchCounts = {};
-  FILTERED.forEach(d=>branchCounts[d.branch]=(branchCounts[d.branch]||0)+1);
+  FILTERED.forEach(d=>branchCounts[d.branch]=(branchCounts
+
+[d.branch]||0)+1);
   const branchNames = Object.keys(branchCounts);
-  let topBranch = '—', topCount = 0;
-  branchNames.forEach(b=>{ if(branchCounts[b] > topCount){ topCount = branchCounts[b]; topBranch = b; } });
+  let topBranch = 'â€”', topCount = 0;
+  branchNames.forEach(b=>{ if(branchCounts[b] > topCount){ 
+
+topCount = branchCounts[b]; topBranch = b; } });
   const dateSet = [...new Set(FILTERED.map(d=>d.dateISO))];
 
   const grid = document.getElementById('summaryGrid');
@@ -432,8 +671,14 @@ function renderSummary(){
     </div>
     <div class="card alert">
       <div class="label">Highest Complaints</div>
-      <div class="value" style="font-size:20px;">${topBranch}</div>
-      <div style="font-family:var(--font-mono);font-size:12px;color:var(--red);margin-top:2px;">${topCount} complaint${topCount===1?'':'s'}</div>
+      <div class="value" style="font-size:20px;">${topBranch}
+
+</div>
+      <div style="font-family:var(--font-mono);font-
+
+size:12px;color:var(--red);margin-top:2px;">${topCount} 
+
+complaint${topCount===1?'':'s'}</div>
     </div>
     <div class="card">
       <div class="label">Days Covered</div>
@@ -444,13 +689,21 @@ function renderSummary(){
 
 function renderRanking(){
   const counts = {};
-  FILTERED.forEach(d=>counts[d.branch]=(counts[d.branch]||0)+1);
-  const entries = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  FILTERED.forEach(d=>counts[d.branch]=(counts[d.branch]||
+
+0)+1);
+  const entries = Object.entries(counts).sort((a,b)=>b[1]-a
+
+[1]);
   const max = entries.length ? entries[0][1] : 1;
-  const palette = ['#B3382C','#2F6F63','#3B6E8F','#8B5E3C','#6B5B95','#4F7942'];
+  const palette = 
+
+['#B3382C','#2F6F63','#3B6E8F','#8B5E3C','#6B5B95','#4F7942'];
   const panel = document.getElementById('rankPanel');
   if(entries.length===0){
-    panel.innerHTML = '<div style="color:var(--ink-soft);font-size:13px;">No data in this range.</div>';
+    panel.innerHTML = '<div style="color:var(--ink-
+
+soft);font-size:13px;">No data in this range.</div>';
     return;
   }
   panel.innerHTML = entries.map(([branch,count],i)=>{
@@ -459,9 +712,13 @@ function renderRanking(){
     return `
       <div class="rank-row">
         <div class="rank-num">#${i+1}</div>
-        <div class="rank-name">${branch}${i===0?'<span class="badge-top">TOP</span>':''}</div>
+        <div class="rank-name">${branch}${i===0?'<span 
+
+class="badge-top">TOP</span>':''}</div>
         <div class="rank-bar-track">
-          <div class="rank-bar-fill" style="width:${pct}%;background:${color};">
+          <div class="rank-bar-fill" style="width:
+
+${pct}%;background:${color};">
             <span>${count}</span>
           </div>
         </div>
@@ -472,11 +729,17 @@ function renderRanking(){
 
 function renderCategories(){
   const counts = {};
-  FILTERED.forEach(d=>counts[d.category]=(counts[d.category]||0)+1);
-  const entries = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  FILTERED.forEach(d=>counts[d.category]=(counts
+
+[d.category]||0)+1);
+  const entries = Object.entries(counts).sort((a,b)=>b[1]-a
+
+[1]);
   const grid = document.getElementById('catGrid');
   if(entries.length===0){
-    grid.innerHTML = '<div style="color:var(--ink-soft);font-size:13px;">No data.</div>';
+    grid.innerHTML = '<div style="color:var(--ink-soft);font-
+
+size:13px;">No data.</div>';
     return;
   }
   grid.innerHTML = entries.map(([cat,count])=>`
@@ -490,7 +753,9 @@ function renderCategories(){
 function renderTable(){
   const body = document.getElementById('logBody');
   if(FILTERED.length===0){
-    body.innerHTML = '<tr class="empty-row"><td colspan="6">No complaints in selected range.</td></tr>';
+    body.innerHTML = '<tr class="empty-row"><td colspan="6">No 
+
+complaints in selected range.</td></tr>';
     return;
   }
   const sorted = [...FILTERED].sort((a,b)=>b.date-a.date);
@@ -513,14 +778,16 @@ function handleCSVUpload(evt){
     header:true,
     skipEmptyLines:true,
     complete: function(results){
-      const rows = results.data.map(r=>[
-        r.DATE || r.Date || r.date,
-        r.BRANCH || r.Branch || r.branch,
-        r.CATEGORY || r.Category || r.category,
-        r.PRODUCT || r.Product || r.product,
-        r.QTY || r.Qty || r.qty,
-        r.REASONS || r.Reasons || r.reasons
-      ]);
+      const rows = results.data
+        .filter(isApproved)
+        .map(r=>[
+          r.DATE || r.Date || r.date,
+          r.BRANCH || r.Branch || r.branch,
+          r.CATEGORY || r.Category || r.category,
+          r.PRODUCT || r.Product || r.product,
+          r.QTY || r.Qty || r.qty,
+          r.REASONS || r.Reasons || r.reasons
+        ]);
       DATA = buildDataFromRows(rows);
       populateBranchFilter();
       setDateBoundsFromData();
@@ -532,7 +799,9 @@ function handleCSVUpload(evt){
 async function exportPDF(){
   const { jsPDF } = window.jspdf;
   const reportEl = document.getElementById('report');
-  const canvas = await html2canvas(reportEl, {scale:2, backgroundColor:'#EEF2F0'});
+  const canvas = await html2canvas(reportEl, {scale:2, 
+
+backgroundColor:'#EEF2F0'});
   const imgData = canvas.toDataURL('image/png');
   const pdf = new jsPDF('p','mm','a4');
   const pageWidth = 210;
@@ -545,22 +814,30 @@ async function exportPDF(){
   pdf.setFontSize(14);
   pdf.text('Feedback Record - Complaint Report', 10, 8);
 
-  pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+  pdf.addImage(imgData, 'PNG', 10, position, imgWidth, 
+
+imgHeight);
   heightLeft -= (pageHeight - position - 10);
 
   while(heightLeft > 0){
     position = heightLeft - imgHeight + 10;
     pdf.addPage();
-    pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+    pdf.addImage(imgData, 'PNG', 10, position, imgWidth, 
+
+imgHeight);
     heightLeft -= pageHeight;
   }
 
   const start = document.getElementById('startDate').value;
   const end = document.getElementById('endDate').value;
-  pdf.save(`Feedback_Complaint_Report_${start}_to_${end}.pdf`);
+  pdf.save(`Feedback_Complaint_Report_${start}_to_
+
+${end}.pdf`);
 }
 
-// init — show embedded snapshot immediately, then try live sync from Google Sheet
+// init â€” show embedded snapshot immediately, then try live 
+
+sync from Google Sheet
 DATA = buildDataFromRows(RAW_ROWS);
 populateBranchFilter();
 setDateBoundsFromData();
